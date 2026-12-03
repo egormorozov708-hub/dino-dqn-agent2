@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Project artifacts
+stats/
+oracle_out.txt
+node_modules/
+train_run.txt
+
+# Temporary diagnostics
+_probe_*.py
+
+# Unrelated greeting-card stub (not part of the RL agent)
+/index.html
+/package.json
