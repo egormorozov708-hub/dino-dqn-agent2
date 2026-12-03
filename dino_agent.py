@@ -166,12 +166,13 @@ class DinoAgent:
 
     # -- persistence -------------------------------------------------------
     def save(self, path) -> None:
+        self.table.learn_steps = self.learn_steps
         self.table.save(path)
 
     def load(self, path) -> bool:
         ok = self.table.load(path)
         if ok:
-            self.learn_steps = 0
+            self.learn_steps = int(getattr(self.table, "learn_steps", 0))
         return ok
 
     def load_state(self, checkpoint: dict) -> None:

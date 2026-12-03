@@ -114,6 +114,7 @@ class QTable:
         self.num_states = num_states
         self.num_actions = num_actions
         self.q = np.zeros((num_states, num_actions), dtype=np.float32)
+        self.learn_steps = 0
 
     def flat(self) -> list[float]:
         """Row-major flattening, ready to hand to the page."""
@@ -146,4 +147,5 @@ class QTable:
             return False
         ck = torch.load(path, map_location="cpu", weights_only=True)
         self.q = ck["q"].numpy().astype(np.float32).copy()
+        self.learn_steps = int(ck.get("learn_steps", 0))
         return True
